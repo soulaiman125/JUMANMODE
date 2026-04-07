@@ -6,7 +6,7 @@ import { useCart } from '../context/CartContext';
 import ProductCard from '../components/ProductCard';
 import QuantitySelector from '../components/QuantitySelector';
 import PageTransition from '../components/PageTransition';
-import { formatPrice } from '../utils/currency';
+import { socialLinks, WhatsAppIcon } from '../components/SocialIcons';
 
 function ProductDetailsPage() {
   const { id } = useParams();
@@ -41,6 +41,9 @@ function ProductDetailsPage() {
     addToCart(product, quantity);
     setIsOpen(true);
   };
+  const whatsappUrl = `${socialLinks.whatsapp}?text=${encodeURIComponent(
+    `Hello JUMANMODE, I'm interested in ${product.name}.`
+  )}`;
 
   return (
     <PageTransition>
@@ -107,7 +110,8 @@ function ProductDetailsPage() {
                 {product.category}
               </p>
               <h1 className="mt-2 font-heading text-4xl leading-tight md:text-5xl">{product.name}</h1>
-              <p className="mt-2 text-2xl font-semibold text-cocoa">{formatPrice(product.price)}</p>
+              <p className="mt-2 text-2xl font-semibold text-cocoa">Price on request</p>
+              <p className="text-sm text-cocoa/60">Contact us for current availability and details.</p>
             </div>
 
             {/* Badges */}
@@ -146,8 +150,20 @@ function ProductDetailsPage() {
                 max={product.stock}
               />
               <button onClick={handleAddToCart} className="btn-primary flex-1">
-                Add to Bag — {formatPrice(product.price * quantity)}
+                Add to Bag
               </button>
+              <Link to="/contact" className="btn-outline">
+                Contact us
+              </Link>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-2xs font-semibold uppercase tracking-[0.14em] text-white transition hover:brightness-95"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                WhatsApp
+              </a>
             </div>
           </motion.div>
         </section>

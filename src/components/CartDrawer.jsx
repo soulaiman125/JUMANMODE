@@ -1,10 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { formatPrice } from '../utils/currency';
+import { socialLinks, WhatsAppIcon } from './SocialIcons';
 
 // ─── Cart Item Row ─────────────────────────────────────────────────────────────
 function CartItem({ item, onIncrease, onDecrease, onRemove }) {
+  const whatsappUrl = `${socialLinks.whatsapp}?text=${encodeURIComponent(
+    `Hello JUMANMODE, I'm interested in ${item.name}.`
+  )}`;
+
   return (
     <motion.div
       layout
@@ -23,7 +27,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }) {
       <div className="flex flex-1 flex-col justify-between">
         <div>
           <h4 className="text-sm font-semibold leading-tight text-cocoa">{item.name}</h4>
-          <p className="mt-0.5 text-xs text-cocoa/60">{formatPrice(item.price)}</p>
+          <p className="mt-0.5 text-xs font-medium text-cocoa/60">Price on request</p>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -49,6 +53,20 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }) {
             Remove
           </button>
         </div>
+        <div className="mt-2 flex items-center gap-2">
+          <Link to="/contact" className="text-xs font-semibold uppercase tracking-wider text-cocoa/65 transition hover:text-cocoa">
+            Contact us
+          </Link>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 rounded-full bg-[#25D366] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition hover:brightness-95"
+          >
+            <WhatsAppIcon className="h-3.5 w-3.5" />
+            WhatsApp
+          </a>
+        </div>
       </div>
     </motion.div>
   );
@@ -56,7 +74,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }) {
 
 // ─── Cart Drawer ──────────────────────────────────────────────────────────────
 function CartDrawer() {
-  const { isOpen, setIsOpen, items, removeFromCart, increaseQuantity, decreaseQuantity, totalPrice } =
+  const { isOpen, setIsOpen, items, removeFromCart, increaseQuantity, decreaseQuantity } =
     useCart();
 
   return (
@@ -154,8 +172,15 @@ function CartDrawer() {
               <div className="space-y-3 border-t border-sand/60 px-6 py-5">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-cocoa/60">Subtotal</span>
-                  <span className="font-semibold text-cocoa">{formatPrice(totalPrice)}</span>
+                  <span className="font-semibold text-cocoa">Price on request</span>
                 </div>
+                <Link
+                  to="/contact"
+                  onClick={() => setIsOpen(false)}
+                  className="btn-outline block w-full text-center"
+                >
+                  Contact us
+                </Link>
                 <Link
                   to="/checkout"
                   onClick={() => setIsOpen(false)}

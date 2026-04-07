@@ -1,8 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { formatPrice } from '../utils/currency';
+import { socialLinks, WhatsAppIcon } from './SocialIcons';
 
 function QuickViewModal({ product, onClose, onAddToCart }) {
+  const whatsappUrl = product
+    ? `${socialLinks.whatsapp}?text=${encodeURIComponent(
+        `Hello JUMANMODE, I'm interested in ${product.name}.`
+      )}`
+    : socialLinks.whatsapp;
+
   return (
     <AnimatePresence>
       {product && (
@@ -59,13 +65,16 @@ function QuickViewModal({ product, onClose, onAddToCart }) {
                   <h3 id="qv-product-name" className="mt-2 font-heading text-3xl text-cocoa">
                     {product.name}
                   </h3>
-                  <p className="mt-1 text-xl font-semibold text-cocoa">{formatPrice(product.price)}</p>
+                  <p className="mt-1 text-xl font-semibold text-cocoa">Price on request</p>
                 </div>
                 <p className="text-sm leading-relaxed text-cocoa/70">{product.description}</p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <button onClick={() => onAddToCart(product)} className="btn-primary">
                     Add to Bag
                   </button>
+                  <Link to="/contact" onClick={onClose} className="btn-outline">
+                    Contact us
+                  </Link>
                   <Link
                     to={`/products/${product.id}`}
                     onClick={onClose}
@@ -73,6 +82,15 @@ function QuickViewModal({ product, onClose, onAddToCart }) {
                   >
                     View Details
                   </Link>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-2xs font-semibold uppercase tracking-[0.14em] text-white transition hover:brightness-95"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    WhatsApp
+                  </a>
                 </div>
               </div>
             </div>

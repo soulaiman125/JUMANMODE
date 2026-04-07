@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import PageTransition from '../components/PageTransition';
-import { formatPrice } from '../utils/currency';
+import { socialLinks, WhatsAppIcon } from '../components/SocialIcons';
 
 const STEPS = [
   { id: 1, label: 'Shipping' },
@@ -11,9 +12,12 @@ const STEPS = [
 ];
 
 function CheckoutPage() {
-  const { items, totalPrice, itemCount } = useCart();
+  const { items } = useCart();
   const [currentStep, setCurrentStep] = useState(1);
   const [paymentMethod, setPaymentMethod] = useState('card');
+  const whatsappUrl = `${socialLinks.whatsapp}?text=${encodeURIComponent(
+    "Hello JUMANMODE, I'd like pricing details for my selected items."
+  )}`;
 
   const totalItems = useMemo(
     () => items.reduce((count, item) => count + item.quantity, 0),
@@ -167,7 +171,7 @@ function CheckoutPage() {
                       <span className="ml-1 text-cocoa/40">x{item.quantity}</span>
                     </span>
                     <span className="flex-shrink-0 font-medium">
-                      {formatPrice(item.price * item.quantity)}
+                      Contact us
                     </span>
                   </div>
                 ))
@@ -175,8 +179,22 @@ function CheckoutPage() {
               <div className="h-px bg-sand" />
               <div className="flex justify-between font-semibold text-cocoa">
                 <span>Total</span>
-                <span>{formatPrice(totalPrice)}</span>
+                <span>Price on request</span>
               </div>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn-outline">
+                Contact us
+              </Link>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-2xs font-semibold uppercase tracking-[0.14em] text-white transition hover:brightness-95"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                WhatsApp
+              </a>
             </div>
           </aside>
         </div>

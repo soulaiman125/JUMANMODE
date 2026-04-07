@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
 
 const priceOptions = [
-  { value: 'all', label: 'All prices' },
-  { value: 'under-400', label: 'Under $400' },
-  { value: '400-500', label: '$400 – $500' },
-  { value: 'over-500', label: 'Over $500' },
+  { value: 'all', label: 'All pieces' },
+  { value: 'under-400', label: 'Signature Selection' },
+  { value: '400-500', label: 'Premium Craft' },
+  { value: 'over-500', label: 'Atelier Exclusive' },
 ];
 
 const popularityOptions = [
@@ -51,7 +51,7 @@ function FilterBar({
       )}
 
       <label className="space-y-1.5 text-xs font-medium uppercase tracking-wider text-cocoa/60">
-        Price Range
+        Collection
         <select
           value={priceRange}
           onChange={(e) => setPriceRange(e.target.value)}

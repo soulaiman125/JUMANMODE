@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import QuantitySelector from '../components/QuantitySelector';
 import PageTransition from '../components/PageTransition';
-import { formatPrice } from '../utils/currency';
+import { socialLinks, WhatsAppIcon } from '../components/SocialIcons';
 
 function CartPage() {
-  const { items, totalPrice, removeFromCart, increaseQuantity, decreaseQuantity } = useCart();
+  const { items, removeFromCart, increaseQuantity, decreaseQuantity } = useCart();
 
   return (
     <PageTransition>
@@ -44,7 +44,11 @@ function CartPage() {
           <div className="grid gap-8 lg:grid-cols-[1.7fr_1fr]">
             {/* Items */}
             <div className="space-y-4">
-              {items.map((item) => (
+              {items.map((item) => {
+                const whatsappUrl = `${socialLinks.whatsapp}?text=${encodeURIComponent(
+                  `Hello JUMANMODE, I'm interested in ${item.name}.`
+                )}`;
+                return (
                 <article
                   key={item.id}
                   className="card-base flex flex-col gap-4 p-4 sm:flex-row sm:items-center"
@@ -60,7 +64,7 @@ function CartPage() {
                   <div className="flex flex-1 flex-col justify-between gap-3">
                     <div>
                       <h2 className="font-heading text-xl text-cocoa">{item.name}</h2>
-                      <p className="text-sm text-cocoa/55">{formatPrice(item.price)} each</p>
+                      <p className="text-sm font-medium text-cocoa/55">Price on request</p>
                     </div>
                     <QuantitySelector
                       quantity={item.quantity}
@@ -69,7 +73,7 @@ function CartPage() {
                     />
                   </div>
                   <div className="flex flex-col items-end gap-2 text-right">
-                    <p className="font-semibold text-cocoa">{formatPrice(item.price * item.quantity)}</p>
+                    <p className="font-semibold text-cocoa">Contact us</p>
                     <button
                       onClick={() => removeFromCart(item.id)}
                       aria-label={`Remove ${item.name} from bag`}
@@ -77,9 +81,24 @@ function CartPage() {
                     >
                       Remove
                     </button>
+                    <div className="flex items-center gap-2">
+                      <Link to="/contact" className="text-xs font-semibold uppercase tracking-wider text-cocoa/65 transition hover:text-cocoa">
+                        Contact us
+                      </Link>
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#25D366] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition hover:brightness-95"
+                      >
+                        <WhatsAppIcon className="h-3.5 w-3.5" />
+                        WhatsApp
+                      </a>
+                    </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
 
             {/* Summary */}
@@ -88,7 +107,7 @@ function CartPage() {
               <div className="mt-6 space-y-3 text-sm">
                 <div className="flex justify-between">
                   <span className="text-cocoa/60">Subtotal</span>
-                  <span>{formatPrice(totalPrice)}</span>
+                  <span>Price on request</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-cocoa/60">Shipping</span>
@@ -97,7 +116,7 @@ function CartPage() {
                 <div className="h-px bg-sand" />
                 <div className="flex justify-between text-base font-semibold text-cocoa">
                   <span>Total</span>
-                  <span>{formatPrice(totalPrice)}</span>
+                  <span>Contact us</span>
                 </div>
               </div>
               <Link to="/checkout" className="btn-primary mt-6 block w-full text-center">

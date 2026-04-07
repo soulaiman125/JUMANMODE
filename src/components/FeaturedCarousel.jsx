@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { formatPrice } from '../utils/currency';
+import { socialLinks, WhatsAppIcon } from './SocialIcons';
 
 const AUTOPLAY_INTERVAL = 4500;
 
@@ -31,6 +31,9 @@ function FeaturedCarousel({ products }) {
   const prev = () => goTo((index - 1 + products.length) % products.length);
 
   const active = products[index];
+  const whatsappUrl = `${socialLinks.whatsapp}?text=${encodeURIComponent(
+    `Hello JUMANMODE, I'm interested in ${active.name}.`
+  )}`;
 
   return (
     <section
@@ -64,12 +67,26 @@ function FeaturedCarousel({ products }) {
                 Featured Piece
               </p>
               <h3 className="mt-2 font-heading text-3xl leading-tight md:text-4xl">{active.name}</h3>
-              <p className="mt-1 text-xl font-semibold text-cocoa">{formatPrice(active.price)}</p>
+              <p className="mt-1 text-xl font-semibold text-cocoa">Price on request</p>
             </div>
             <p className="text-sm leading-relaxed text-cocoa/70">{active.description}</p>
-            <Link to={`/products/${active.id}`} className="btn-primary inline-flex">
-              Explore Piece
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link to={`/products/${active.id}`} className="btn-primary inline-flex">
+                Explore Piece
+              </Link>
+              <Link to="/contact" className="btn-outline inline-flex">
+                Contact us
+              </Link>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-2xs font-semibold uppercase tracking-[0.14em] text-white transition hover:brightness-95"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                WhatsApp
+              </a>
+            </div>
           </div>
         </motion.div>
       </AnimatePresence>

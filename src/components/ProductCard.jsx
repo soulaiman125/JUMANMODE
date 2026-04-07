@@ -2,10 +2,13 @@ import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useCart } from '../context/CartContext';
-import { formatPrice } from '../utils/currency';
+import { socialLinks, WhatsAppIcon } from './SocialIcons';
 
 function ProductCard({ product, onQuickView }) {
   const { addToCart, setIsOpen } = useCart();
+  const whatsappUrl = `${socialLinks.whatsapp}?text=${encodeURIComponent(
+    `Hello JUMANMODE, I'm interested in ${product.name}.`
+  )}`;
 
   const handleAdd = (e) => {
     e.preventDefault();
@@ -79,18 +82,30 @@ function ProductCard({ product, onQuickView }) {
               {product.category}
             </p>
             <h3 className="mt-0.5 font-heading text-xl leading-snug text-cocoa">{product.name}</h3>
+            <p className="mt-2 text-sm font-semibold text-cocoa">Price on request</p>
           </div>
-          <p className="flex-shrink-0 text-sm font-semibold text-cocoa">{formatPrice(product.price)}</p>
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
-          <Link to={`/products/${product.id}`} className="btn-outline flex-1 text-center">
+        <div className="grid grid-cols-2 gap-2">
+          <Link to={`/products/${product.id}`} className="btn-outline text-center">
             View
           </Link>
-          <button onClick={handleAdd} className="btn-primary flex-1">
+          <button onClick={handleAdd} className="btn-primary">
             Add to Bag
           </button>
+          <Link to="/contact" className="btn-outline text-center">
+            Contact us
+          </Link>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-2xs font-semibold uppercase tracking-[0.14em] text-white transition hover:brightness-95"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            WhatsApp
+          </a>
         </div>
       </div>
     </motion.article>
